@@ -7,7 +7,7 @@ Version: 0.2.0
 This entity contains a harmonised description of a generic Organization made for the Call Complaints domain.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.CallComplaints/blob/master/ComplaintsOrganization/doc/spec.md)
 

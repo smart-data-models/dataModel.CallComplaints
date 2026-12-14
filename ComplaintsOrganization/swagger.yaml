@@ -1,52 +1,93 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ComplaintsOrganization: 
-      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/model.yaml#/ComplaintsOrganization"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Organization made for the Call Complaints domain.
   title: ComplaintsOrganization
-  version: "0.2.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ComplaintsOrganization
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Organization made for the Call Complaints domain.
+  version: 0.2.0
+externalDocs:
+  description: ComplaintsOrganization data model
+  url: https://github.com/smart-data-models/dataModel.CallComplaints/tree/master/ComplaintsOrganization
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getComplaintsOrganizationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ComplaintsOrganization
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ComplaintsOrganization'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Organization:01
+                    type: ComplaintsOrganization
+                    contactPoint:
+                    - name: ContactPoint
+                      telephone: '25830000'
+                      email: contact@wbl.com.cy
+                      contactType: 24 hours Customer Service
+                      url: https://www.wbl.com.cy/en/page/home
+                    name: Water Board of Lemesos
+                    receivesComplaints:
+                    - urn:ngsi-ld:Complaint:01
+                    - urn:ngsi-ld:Complaint:02
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CallComplaints/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Organization:01
+                    type: ComplaintsOrganization
+                    contactPoint:
+                      type: Property
+                      value:
+                      - name: ContactPoint
+                        telephone: '25830000'
+                        email: contact@wbl.com.cy
+                        contactType: 24 hours Customer Service
+                        url: https://www.wbl.com.cy/en/page/home
+                    name:
+                      type: Property
+                      value: Water Board of Lemesos
+                    receivesComplaints:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Complaint:01
+                      - urn:ngsi-ld:Complaint:02
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CallComplaints/master/context.jsonld
+components:
+  schemas:
+    ComplaintsOrganization:
+      $ref: https://smart-data-models.github.io/dataModel.CallComplaints/ComplaintsOrganization/model.yaml#/ComplaintsOrganization

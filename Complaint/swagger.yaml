@@ -1,52 +1,113 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Complaint: 
-      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/model.yaml#/Complaint"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Complaint made for the Call Complaints domain.
   title: Complaint
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Complaint
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Complaint made for the Call Complaints domain.
+  version: 0.0.1
+externalDocs:
+  description: Complaint data model
+  url: https://github.com/smart-data-models/dataModel.CallComplaints/tree/master/Complaint
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getComplaintEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Complaint
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Complaint'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Complaint:01
+                    type: Complaint
+                    category: Low pressure
+                    description: Pressure of the water that reaches my house is really low to non-existent.
+                    isFiledTo: urn:ngsi-ld:Organization:01
+                    isMadeBy: urn:ngsi-ld:User:01
+                    isPartOf:
+                    - urn:ngsi-ld:ComplaintsCollection:01
+                    - urn:ngsi-ld:ComplaintsCollection:02
+                    location:
+                      type: Point
+                      coordinates:
+                      - 40.3
+                      - 25.5
+                    status: Pending
+                    timestamp: '2021-04-19T10:00:00.000'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CallComplaints/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Complaint:01
+                    type: Complaint
+                    category:
+                      type: Property
+                      value: Low pressure
+                    description:
+                      type: Property
+                      value: Pressure of the water that reaches my house is really low to non-existent.
+                    isFiledTo:
+                      type: Relationship
+                      object: urn:ngsi-ld:Organization:01
+                    isMadeBy:
+                      type: Relationship
+                      object: urn:ngsi-ld:User:01
+                    isPartOf:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:ComplaintsCollection:01
+                      - urn:ngsi-ld:ComplaintsCollection:02
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 40.3
+                        - 25.5
+                    status:
+                      type: Property
+                      value: Pending
+                    timestamp:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        value: '2021-04-19T10:00:00.000'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.CallComplaints/master/context.jsonld
+components:
+  schemas:
+    Complaint:
+      $ref: https://smart-data-models.github.io/dataModel.CallComplaints/Complaint/model.yaml#/Complaint
